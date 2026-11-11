@@ -1,0 +1,27 @@
+{
+  "schema": "smartmet-config-schema/1",
+  "module": "plugins.autocomplete",
+  "package": "smartmet-plugin-autocomplete",
+  "format": "libconfig",
+  "doc": "Autocomplete plugin: /autocomplete location name suggestions with optional forecast values.",
+  "root": {
+    "type": "group",
+    "settings": {
+      "language": { "type": "string", "mandatory": true, "doc": "Default translation language." },
+      "locale": { "type": "string", "mandatory": true, "doc": "Default locale for sorting location names, such as fi_FI." },
+      "pretty": { "type": "bool", "mandatory": true, "doc": "Pretty print the JSON output by default." },
+      "timeformat": {
+        "type": "string",
+        "mandatory": true,
+        "enum": ["iso", "sql", "xml", "epoch", "timestamp", "http"],
+        "doc": "Default time format of forecast values."
+      },
+      "maxresults": { "type": "int", "mandatory": true, "min": 0, "doc": "Default number of names per page." },
+      "products": {
+        "type": "group",
+        "doc": "Forecast parameters by product name (request option product).",
+        "map": { "node": { "type": "array", "items": { "type": "string" } } }
+      }
+    }
+  }
+}
