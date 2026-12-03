@@ -2,7 +2,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet autocomplete plugin (provides pre-emptive text completion)
 Name: %{SPECNAME}
-Version: 26.11.18
+Version: 26.12.3
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -23,19 +23,19 @@ BuildRequires: rpm-build
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
-BuildRequires: smartmet-library-macgyver-devel >= 26.11.3
-BuildRequires: smartmet-library-timeseries-devel >= 26.11.4
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
+BuildRequires: smartmet-library-timeseries-devel >= 26.12.3
 BuildRequires: jsoncpp-devel >= 1.8.4
-BuildRequires: smartmet-library-spine-devel >= 26.11.11
-BuildRequires: smartmet-engine-geonames-devel >= 26.10.16
-BuildRequires: smartmet-engine-querydata-devel >= 26.11.5
+BuildRequires: smartmet-library-spine-devel >= 26.12.3
+BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
+BuildRequires: smartmet-engine-querydata-devel >= 26.12.3
 Requires: gdal312-libs
-Requires: smartmet-library-macgyver >= 26.11.3
-Requires: smartmet-library-timeseries >= 26.11.4
-Requires: smartmet-library-spine >= 26.11.11
-Requires: smartmet-engine-geonames >= 26.10.17
-Requires: smartmet-server >= 26.10.17
-Requires: smartmet-engine-querydata >= 26.11.5
+Requires: smartmet-library-macgyver >= 26.12.3
+Requires: smartmet-library-timeseries >= 26.12.3
+Requires: smartmet-library-spine >= 26.12.3
+Requires: smartmet-engine-geonames >= 26.12.3-2
+Requires: smartmet-server >= 26.12.3
+Requires: smartmet-engine-querydata >= 26.12.3
 Requires: %{smartmet_boost}-filesystem
 Requires: %{smartmet_boost}-iostreams
 Requires: %{smartmet_boost}-system
@@ -48,8 +48,8 @@ Obsoletes: smartmet-brainstorm-autocomplete-debuginfo < 16.11.1
 #TestRequires: gdal312-libs
 #TestRequires: jsoncpp >= 1.8.4
 #TestRequires: postgis36_15
-#TestRequires: smartmet-engine-geonames >= 26.10.17
-#TestRequires: smartmet-engine-querydata >= 26.11.5
+#TestRequires: smartmet-engine-geonames >= 26.12.3-2
+#TestRequires: smartmet-engine-querydata >= 26.12.3
 #TestRequires: smartmet-utils-devel >= 26.9.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.11
 #TestRequires: smartmet-test-data >= 26.8.26
@@ -78,6 +78,9 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(0664,root,root,0775)
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-1.fmi
+- Repackaged due to the ABI change of the date library in macgyver
+
 * Wed Nov 18 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.18-1.fmi
 - Increased the maximum number of simultaneous keywords or languages from 5 to 50 since Atmos uses 20 keywords simultaneously
 
